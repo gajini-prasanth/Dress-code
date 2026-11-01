@@ -1,0 +1,109 @@
+{
+	"info": {
+		"_postman_id": "dressguard-ai-api-collection",
+		"name": "DressGuard AI API Collection",
+		"description": "Complete REST API collection for DressGuard AI Student Dress Code Detection System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth - Login (Staff)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"staff_john\",\n    \"password\": \"password123\"\n}"
+				},
+				"url": {"raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"]}
+			}
+		},
+		{
+			"name": "Auth - Login (Admin)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"password123\"\n}"
+				},
+				"url": {"raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"]}
+			}
+		},
+		{
+			"name": "Auth - Current User Profile",
+			"request": {
+				"method": "GET",
+				"header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+				"url": {"raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"]}
+			}
+		},
+		{
+			"name": "Dashboard - Summary",
+			"request": {
+				"method": "GET",
+				"header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+				"url": {"raw": "{{baseUrl}}/api/dashboard/summary", "host": ["{{baseUrl}}"], "path": ["api", "dashboard", "summary"]}
+			}
+		},
+		{
+			"name": "Students - Get All",
+			"request": {
+				"method": "GET",
+				"header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+				"url": {"raw": "{{baseUrl}}/api/students?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api", "students"]}
+			}
+		},
+		{
+			"name": "Detection - Upload & Analyze Image",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{"key": "studentId", "value": "1", "type": "text"},
+						{"key": "image", "type": "file", "src": ""}
+					]
+				},
+				"url": {"raw": "{{baseUrl}}/api/detections/analyze", "host": ["{{baseUrl}}"], "path": ["api", "detections", "analyze"]}
+			}
+		},
+		{
+			"name": "Violations - Get Pending",
+			"request": {
+				"method": "GET",
+				"header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+				"url": {"raw": "{{baseUrl}}/api/violations?status=PENDING_REVIEW", "host": ["{{baseUrl}}"], "path": ["api", "violations"]}
+			}
+		},
+		{
+			"name": "Violations - Staff Review Decision",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{"key": "Content-Type", "value": "application/json"},
+					{"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"decision\": \"APPROVED\",\n    \"staffRemarks\": \"Verified: Student was not wearing an ID card.\"\n}"
+				},
+				"url": {"raw": "{{baseUrl}}/api/violations/1/review", "host": ["{{baseUrl}}"], "path": ["api", "violations", "1", "review"]}
+			}
+		},
+		{
+			"name": "Dress Code - Get Rules",
+			"request": {
+				"method": "GET",
+				"header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+				"url": {"raw": "{{baseUrl}}/api/dress-code/rules", "host": ["{{baseUrl}}"], "path": ["api", "dress-code", "rules"]}
+			}
+		}
+	],
+	"variable": [
+		{"key": "baseUrl", "value": "http://localhost:8080"},
+		{"key": "jwt_token", "value": ""}
+	]
+}
+

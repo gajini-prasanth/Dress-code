@@ -1,0 +1,28 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Maven / Java Build
+target/
+*.class
+*.jar
+*.war
+uploads/
+
+# Flutter / Dart Build
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+.idea/
+.vscode/
+
+# Logs & Temporary Files
+*.log
+.DS_Store
+Thumbs.db
