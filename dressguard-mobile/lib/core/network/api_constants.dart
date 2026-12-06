@@ -2,10 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'dart:io' show Platform;
 
 class AppConstants {
-  // Dynamically determines host IP:
-  // - Android emulator uses 10.0.2.2
-  // - Windows desktop, Web, or iOS use localhost (127.0.0.1)
+  static const String _configuredApiUrl = String.fromEnvironment('API_BASE_URL');
+  static const String _configuredAiUrl = String.fromEnvironment('AI_SERVICE_URL');
+
   static String get baseUrl {
+    if (_configuredApiUrl.isNotEmpty) return _configuredApiUrl;
     if (kIsWeb) return 'http://localhost:8080';
     try {
       if (Platform.isAndroid) return 'http://10.0.2.2:8080';
@@ -14,6 +15,7 @@ class AppConstants {
   }
 
   static String get aiServiceUrl {
+    if (_configuredAiUrl.isNotEmpty) return _configuredAiUrl;
     if (kIsWeb) return 'http://localhost:8000';
     try {
       if (Platform.isAndroid) return 'http://10.0.2.2:8000';
@@ -21,7 +23,6 @@ class AppConstants {
     return 'http://localhost:8000';
   }
 
-  // API Endpoints
   static const String loginEndpoint = '/api/auth/login';
   static const String meEndpoint = '/api/auth/me';
   static const String studentsEndpoint = '/api/students';
