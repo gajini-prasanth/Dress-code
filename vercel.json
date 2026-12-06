@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd dressguard-mobile && flutter pub get && flutter build web --release --dart-define=API_BASE_URL=$API_BASE_URL --dart-define=AI_SERVICE_URL=$AI_SERVICE_URL",
+  "buildCommand": "export PATH=\"$HOME/flutter/bin:$PATH\" && flutter --version && cd dressguard-mobile && flutter pub get && flutter build web --release --dart-define=API_BASE_URL=$API_BASE_URL --dart-define=AI_SERVICE_URL=$AI_SERVICE_URL",
   "outputDirectory": "dressguard-mobile/build/web",
   "installCommand": "bash scripts/install-flutter.sh",
   "framework": null,
